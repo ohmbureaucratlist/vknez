@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oil Regency | Конкурс</title>
+    
+    <!-- Мета-теги для превью ВКонтакте -->
+    <meta property="og:title" content="Oil Regency - Конкурс выбора">
+    <meta property="og:description" content="Примите участие в выборе фаворита и получите шанс выиграть эксклюзивный набор">
+    <meta property="og:image" content="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png">
+    <meta property="og:url" content="https://www.google.com">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Oil Regency">
+    
+    <meta name="description" content="Примите участие в выборе фаворита и получите шанс выиграть эксклюзивный набор">
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8B5FBF;
+            --primary-dark: #6A3F9C;
+            --secondary: #FF6B6B;
+            --accent: #FFD166;
+            --dark: #1A1A2E;
+            --darker: #0F0F1B;
+            --card: #16213E;
+            --card-hover: #1E2A4A;
+            --text: #FFFFFF;
+            --text-secondary: #B0B0B0;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --gradient-dark: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+            --glass: rgba(255, 255, 255, 0.08);
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            --glow: 0 0 20px rgba(139, 95, 191, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(139, 95, 191, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 107, 107, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(255, 209, 102, 0.1) 0%, transparent 50%);
+        }
+        
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 2rem;
+            padding: 1rem 2rem;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--glow);
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.1;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--glass);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--glow);
+        }
+        
+        .stat-item i {
+            color: var(--secondary);
+        }
+        
+        .candidates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .candidate-card {
+            background: var(--card);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        
+        .candidate-card:hover {
+            transform: translateY(-8px);
+            background: var(--card-hover);
+            box-shadow: 0 35px 60px -12px rgba(0, 0, 0, 0.7), var(--glow);
+        }
+        
+        .candidate-image {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .candidate-image::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(to top, var(--card), transparent);
+            z-index: 1;
+        }
+        
+        .candidate-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .candidate-card:hover .candidate-image img {
+            transform: scale(1.1);
+        }
+        
+        .candidate-info {
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .candidate-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+        
+        .candidate-desc {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .vote-btn {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 5px 15px rgba(139, 95, 191, 0.3);
+        }
+        
+        .vote-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139, 95, 191, 0.5);
+            background: var(--gradient-dark);
+        }
+        
+        .vote-btn.loading {
+            background: var(--primary-dark);
+            pointer-events: none;
+        }
+        
+        .vote-btn.loading::after {
+            content: '';
+            width: 18px;
+            height: 18px;
+            border: 2px solid transparent;
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .prize-section {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 3rem;
+            margin: 4rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .prize-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient);
+        }
+        
+        .prize-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .prize-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+        
+        .prize-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        
+        .prize-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .prize-image {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.4s ease;
+            position: relative;
+        }
+        
+        .prize-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(139, 95, 191, 0.2), rgba(255, 107, 107, 0.2));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .prize-image:hover::after {
+            opacity: 1;
+        }
+        
+        .prize-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .prize-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .prize-details h3 {
+            font-size: 1.75rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .prize-details p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            background: rgba(139, 95, 191, 0.15);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(139, 95, 191, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-2px);
+            background: rgba(139, 95, 191, 0.25);
+        }
+        
+        .feature i {
+            color: var(--primary);
+        }
+        
+        .timer {
+            text-align: center;
+            margin: 2rem 0;
+            padding: 2rem;
+            background: var(--glass);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+        }
+        
+        .timer-text {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            width: 65%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-text {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+        
+        .social-links a {
+            color: var(--text-secondary);
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+            padding: 0.75rem;
+            background: var(--glass);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .social-links a:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+            background: rgba(139, 95, 191, 0.1);
+            box-shadow: var(--glow);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .candidates-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .prize-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Стили для popup */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .popup-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow), var(--glow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            transform: translateY(20px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .popup-overlay.active .popup {
+            transform: translateY(0) scale(1);
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .popup-close:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .popup-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .popup-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .popup-header p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .popup-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-btn.vk {
+            background: #0077FF;
+            color: white;
+        }
+
+        .social-btn.vk:hover {
+            background: #0066DD;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 119, 255, 0.4);
+        }
+
+        .social-btn.telegram {
+            background: #0088CC;
+            color: white;
+        }
+
+        .social-btn.telegram:hover {
+            background: #0077BB;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 136, 204, 0.4);
+        }
+
+        .social-btn i {
+            font-size: 1.25rem;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(139, 95, 191, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(139, 95, 191, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(139, 95, 191, 0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+    <div class="particles" id="particles"></div>
+    
+    <!-- Popup для авторизации -->
+    <div class="popup-overlay" id="authPopup">
+        <div class="popup">
+            <button class="popup-close" id="closePopup">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="popup-header">
+                <h2>Добро пожаловать</h2>
+                <p>В целях защиты от накрутки и ботов просим Вас авторизоваться через удобную Вам соц. сеть (при авторизации с двух соц. сетей будет зачислено 2 голоса)</p>
+            </div>
+            <div class="popup-buttons">
+                <a href="https://opsispublising.com/" class="social-btn vk">
+                    <i class="fab fa-vk"></i>
+                    Войти через Вконтакте
+                </a>
+                <a href="https://ellacunliffe.com/" class="social-btn telegram">
+                    <i class="fab fa-telegram"></i>
+                    Войти через Telegram
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <div class="logo floating pulse">
+                <i class="fas fa-gem"></i>
+                <span>OIL REGENCY</span>
+            </div>
+            <h1>Выбор Фаворита</h1>
+            <p class="subtitle">Примите участие в эксклюзивном конкурсе и определите, кто достоин получить премиальный набор для приготовления мяса</p>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <i class="fas fa-users"></i>
+                    <span>2,153 участников</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-clock"></i>
+                    <span>2 дня до конца</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-gift"></i>
+                    <span>Эксклюзивный приз</span>
+                </div>
+            </div>
+        </header>
+        
+        <div class="timer">
+            <div class="timer-text">До окончания голосования осталось:</div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="timer-text">2 дня 8 часов 22 минуты</div>
+        </div>
+        
+        <div class="candidates-grid">
+            <!-- Первый участник -->
+            <div class="candidate-card">
+                <div class="candidate-image">
+                    <img src="https://sun9-82.userapi.com/s/v1/ig2/TjZXrye9k6s8-aB9Q0ohLOtg-mHqgucpzRIJNKdBn59M713Suzya4W8bTYY7KrEMDub-PfZJmC5yOti7QfW2RowQ.jpg?as=32x32%2C48x48%2C72x72%2C108x108%2C160x160%2C240x240%2C360x360%2C480x480%2C540x540%2C640x640&ava=1&crop=1%2C0%2C718%2C718&quality=95&u=ccT-I-FqIK9vuvQr8w-bAGtgZLDoDmfK4NztTqUX-i4&cs=200x200" alt="ピーチモ プーフニャー">
+                </div>
+                <div class="candidate-info">
+                    <h3 class="candidate-name">ピーチモ プーフニャー</h3>
+                    <p class="candidate-desc">Инновационный подход и премиальное качество исполнения</p>
+                    <button class="vote-btn" onclick="showAuthPopup()">
+                        <i class="fas fa-star"></i>
+                        Выбрать этот вариант
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Второй участник -->
+            <div class="candidate-card">
+                <div class="candidate-image">
+                    <img src="https://sun9-57.userapi.com/s/v1/ig2/Qz60mgOQIravwvbpO5iUg2sUFM_yAs__BU80HTeXByZHzbQPcVsko5J5K722IvSrWSP4_74xMd1ICKciZKcUZtPv.jpg?quality=95&as=32x43,48x65,72x97,108x145,160x215,240x323,360x485,480x646,540x727,640x862,720x970,828x1115&from=bu&u=0YY6Rf_O4I2CpOcpM1tEuW0plPRDaXLBBj3sWzbST7A&cs=828x0" alt="Вика Теплова">
+                </div>
+                <div class="candidate-info">
+                    <h3 class="candidate-name">Вика Теплова</h3>
+                    <p class="candidate-desc">Элегантность и внимание к деталям премиум-класса</p>
+                    <button class="vote-btn" onclick="showAuthPopup()">
+                        <i class="fas fa-star"></i>
+                        Выбрать этот вариант
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="prize-section">
+            <div class="prize-header">
+                <h2>Эксклюзивный Приз</h2>
+                <p>Премиальный набор для истинных ценителей качества</p>
+            </div>
+            
+            <div class="prize-content">
+                <div class="prize-image">
+                    <img src="https://avatars.mds.yandex.net/get-mpic/6364476/2a0000019686bace4e20330cff709efb1613/optimize" alt="Премиум набор для мяса">
+                </div>
+                
+                <div class="prize-details">
+                    <h3>GRILL MASTER COLLECTION</h3>
+                    <p>Эксклюзивный кейс <strong>серии №22</strong> от легендарного бренда <strong>GRILLS FACTORY</strong> с полным комплектом профессиональных инструментов</p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>29 премиальных предметов</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Для 8 гурманов</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Ручная сборка</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Пожизненная гарантия</span>
+                        </div>
+                    </div>
+                    
+                    <p style="color: var(--accent); font-weight: 500;">Станьте частью эксклюзивного сообщества ценителей качества!</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p class="footer-text">&copy; 2025 Oil Regency. Все права защищены.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-vk"></i></a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function showAuthPopup() {
+            document.getElementById('authPopup').classList.add('active');
+        }
+        
+        function closeAuthPopup() {
+            document.getElementById('authPopup').classList.remove('active');
+        }
+        
+        // Закрытие popup при клике на крестик
+        document.getElementById('closePopup').addEventListener('click', closeAuthPopup);
+        
+        // Закрытие popup при клике на фон
+        document.getElementById('authPopup').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeAuthPopup();
+            }
+        });
+        
+        // Анимация прогресс-бара
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressFill = document.querySelector('.progress-fill');
+            let width = 0;
+            const targetWidth = 65;
+            const interval = setInterval(() => {
+                if (width >= targetWidth) {
+                    clearInterval(interval);
+                } else {
+                    width++;
+                    progressFill.style.width = width + '%';
+                }
+            }, 20);
+            
+            // Создание частиц
+            createParticles();
+        });
+        
+        // Функция создания частиц
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 20;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Случайные параметры
+                const size = Math.random() * 5 + 2;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = Math.random() * 10 + 10;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+    </script>
+</body>
+</html>
